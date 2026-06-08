@@ -1,0 +1,1104 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Escritorio Digital · LAJ</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@300;400;500;600&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@tabler/icons-webfont@latest/dist/tabler-icons.min.css">
+<style>
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+  :root {
+    --bg: #0e1117;
+    --bg2: #161b25;
+    --bg3: #1c2332;
+    --bg4: #232d3f;
+    --border: rgba(255,255,255,0.07);
+    --border2: rgba(255,255,255,0.13);
+    --text: #e8eaf0;
+    --text2: #8b95a8;
+    --text3: #5a6478;
+    --accent: #3b7de9;
+    --accent2: #2563c7;
+    --red: #e05050;
+    --amber: #e09020;
+    --green: #34a87c;
+    --teal: #1fa8c0;
+    --font: 'IBM Plex Sans', sans-serif;
+    --mono: 'IBM Plex Mono', monospace;
+    --r: 8px;
+    --r2: 12px;
+  }
+
+  body {
+    font-family: var(--font);
+    background: var(--bg);
+    color: var(--text);
+    min-height: 100vh;
+    font-size: 14px;
+    line-height: 1.5;
+    display: flex;
+    flex-direction: column;
+  }
+
+  /* TOPBAR */
+  .topbar {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    padding: 0 24px;
+    height: 52px;
+    background: var(--bg2);
+    border-bottom: 1px solid var(--border);
+    position: sticky;
+    top: 0;
+    z-index: 100;
+  }
+  .logo {
+    font-size: 13px;
+    font-weight: 600;
+    letter-spacing: 0.04em;
+    color: var(--text);
+    white-space: nowrap;
+  }
+  .logo span { color: var(--accent); }
+  .scope-select {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    background: var(--bg3);
+    border: 1px solid var(--border2);
+    border-radius: var(--r);
+    padding: 5px 10px;
+    font-size: 12px;
+    color: var(--text);
+    font-family: var(--font);
+    cursor: pointer;
+  }
+  .scope-select i { color: var(--accent); font-size: 14px; }
+  .topbar-search {
+    flex: 1;
+    max-width: 400px;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    background: var(--bg3);
+    border: 1px solid var(--border);
+    border-radius: var(--r);
+    padding: 6px 12px;
+    color: var(--text3);
+    font-size: 12px;
+  }
+  .topbar-search i { font-size: 14px; }
+  .topbar-right {
+    margin-left: auto;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+  }
+  .icon-btn {
+    width: 32px;
+    height: 32px;
+    border-radius: var(--r);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background: transparent;
+    border: none;
+    color: var(--text2);
+    cursor: pointer;
+    font-size: 17px;
+    position: relative;
+    transition: background 0.15s, color 0.15s;
+  }
+  .icon-btn:hover { background: var(--bg3); color: var(--text); }
+  .badge {
+    position: absolute;
+    top: 3px; right: 3px;
+    width: 8px; height: 8px;
+    background: var(--red);
+    border-radius: 50%;
+    border: 2px solid var(--bg2);
+  }
+  .avatar {
+    width: 30px; height: 30px;
+    border-radius: 50%;
+    background: var(--accent2);
+    display: flex; align-items: center; justify-content: center;
+    font-size: 11px; font-weight: 600;
+    color: #fff;
+    cursor: pointer;
+  }
+  .date-chip {
+    font-size: 11px;
+    color: var(--text3);
+    font-variant-numeric: tabular-nums;
+  }
+
+  /* LAYOUT */
+  .layout {
+    display: flex;
+    flex: 1;
+    min-height: 0;
+  }
+
+  /* SIDEBAR */
+  .sidebar {
+    width: 200px;
+    flex-shrink: 0;
+    background: var(--bg2);
+    border-right: 1px solid var(--border);
+    padding: 16px 0;
+    display: flex;
+    flex-direction: column;
+    gap: 0;
+  }
+  .nav-section {
+    padding: 0 12px 8px;
+    margin-bottom: 4px;
+  }
+  .nav-label {
+    font-size: 10px;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    color: var(--text3);
+    padding: 0 8px 6px;
+    display: block;
+  }
+  .nav-item {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    padding: 7px 8px;
+    border-radius: var(--r);
+    color: var(--text2);
+    font-size: 13px;
+    cursor: pointer;
+    transition: background 0.12s, color 0.12s;
+    user-select: none;
+  }
+  .nav-item i { font-size: 16px; flex-shrink: 0; }
+  .nav-item:hover { background: var(--bg3); color: var(--text); }
+  .nav-item.active { background: rgba(59,125,233,0.15); color: var(--accent); }
+  .nav-item .count {
+    margin-left: auto;
+    font-size: 10px;
+    font-weight: 600;
+    background: var(--bg4);
+    color: var(--text2);
+    border-radius: 10px;
+    padding: 1px 6px;
+    min-width: 20px;
+    text-align: center;
+  }
+  .nav-item.active .count { background: rgba(59,125,233,0.25); color: var(--accent); }
+  .nav-divider { height: 1px; background: var(--border); margin: 8px 12px; }
+
+  /* MAIN */
+  .main {
+    flex: 1;
+    min-width: 0;
+    overflow-y: auto;
+    padding: 20px 24px 40px;
+    display: flex;
+    flex-direction: column;
+    gap: 16px;
+  }
+
+  /* BANNER */
+  .banner {
+    background: rgba(59,125,233,0.1);
+    border: 1px solid rgba(59,125,233,0.25);
+    border-radius: var(--r2);
+    padding: 12px 16px;
+    display: flex;
+    align-items: flex-start;
+    gap: 12px;
+  }
+  .banner-icon {
+    width: 32px; height: 32px; flex-shrink: 0;
+    border-radius: var(--r);
+    background: rgba(59,125,233,0.2);
+    display: flex; align-items: center; justify-content: center;
+    color: var(--accent);
+    font-size: 16px;
+  }
+  .banner h3 { font-size: 13px; font-weight: 600; color: var(--text); margin-bottom: 3px; }
+  .banner p { font-size: 12px; color: var(--text2); line-height: 1.5; }
+  .banner-actions {
+    display: flex;
+    gap: 8px;
+    margin-top: 8px;
+    flex-wrap: wrap;
+  }
+  .btn-chip {
+    font-size: 11px;
+    padding: 4px 10px;
+    border-radius: 20px;
+    border: 1px solid var(--border2);
+    background: var(--bg3);
+    color: var(--text2);
+    cursor: pointer;
+    display: flex; align-items: center; gap: 4px;
+    transition: background 0.12s, color 0.12s;
+    font-family: var(--font);
+  }
+  .btn-chip:hover { background: var(--bg4); color: var(--text); }
+  .btn-chip i { font-size: 12px; }
+  .banner-close { margin-left: auto; flex-shrink: 0; color: var(--text3); cursor: pointer; font-size: 16px; }
+
+  /* SECTION HEADER */
+  .section-header {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    margin-bottom: 10px;
+  }
+  .section-header h2 {
+    font-size: 12px;
+    font-weight: 500;
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+    color: var(--text3);
+  }
+  .section-header .line {
+    flex: 1;
+    height: 1px;
+    background: var(--border);
+  }
+  .section-header a {
+    font-size: 11px;
+    color: var(--accent);
+    cursor: pointer;
+    text-decoration: none;
+  }
+
+  /* KPI GRID */
+  .kpi-grid {
+    display: grid;
+    grid-template-columns: repeat(5, 1fr);
+    gap: 10px;
+  }
+  .kpi-card {
+    background: var(--bg2);
+    border: 1px solid var(--border);
+    border-radius: var(--r2);
+    padding: 12px 14px;
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+  }
+  .kpi-card .label {
+    font-size: 11px;
+    color: var(--text3);
+    display: flex; align-items: center; gap: 4px;
+  }
+  .kpi-card .label i { font-size: 13px; }
+  .kpi-card .value {
+    font-size: 26px;
+    font-weight: 600;
+    line-height: 1.1;
+    font-family: var(--mono);
+    color: var(--text);
+  }
+  .kpi-card .delta {
+    font-size: 11px;
+    display: flex; align-items: center; gap: 3px;
+  }
+  .kpi-card .delta.up { color: var(--green); }
+  .kpi-card .delta.down { color: var(--red); }
+  .kpi-card .delta.warn { color: var(--amber); }
+  .kpi-card .sublabel { font-size: 11px; color: var(--text3); }
+  .kpi-card.accent-red { border-color: rgba(224,80,80,0.3); }
+  .kpi-card.accent-red .value { color: var(--red); }
+  .kpi-card.accent-amber { border-color: rgba(224,144,32,0.25); }
+  .kpi-card.accent-amber .value { color: var(--amber); }
+
+  /* TWO COL */
+  .two-col {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 14px;
+  }
+  .three-col {
+    display: grid;
+    grid-template-columns: 1fr 1fr 1fr;
+    gap: 14px;
+  }
+
+  /* RIESGOS */
+  .card {
+    background: var(--bg2);
+    border: 1px solid var(--border);
+    border-radius: var(--r2);
+    padding: 14px 16px;
+  }
+  .card-title {
+    font-size: 12px;
+    font-weight: 500;
+    color: var(--text2);
+    margin-bottom: 12px;
+    display: flex; align-items: center; gap: 6px;
+    text-transform: uppercase;
+    letter-spacing: 0.06em;
+  }
+  .card-title i { font-size: 14px; }
+
+  .risk-item {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    padding: 8px 0;
+    border-bottom: 1px solid var(--border);
+  }
+  .risk-item:last-child { border-bottom: none; padding-bottom: 0; }
+  .risk-dot {
+    width: 8px; height: 8px; border-radius: 50%; flex-shrink: 0;
+  }
+  .risk-dot.crit { background: var(--red); box-shadow: 0 0 6px rgba(224,80,80,0.5); }
+  .risk-dot.warn { background: var(--amber); }
+  .risk-dot.ok { background: var(--green); }
+  .risk-info { flex: 1; min-width: 0; }
+  .risk-info .exp { font-size: 12px; font-weight: 500; color: var(--text); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+  .risk-info .desc { font-size: 11px; color: var(--text3); margin-top: 1px; }
+  .risk-time { font-size: 11px; font-family: var(--mono); font-weight: 500; }
+  .risk-time.crit { color: var(--red); }
+  .risk-time.warn { color: var(--amber); }
+  .risk-time.ok { color: var(--green); }
+
+  /* COLA DE ENTRADA */
+  .queue-item {
+    display: flex;
+    align-items: flex-start;
+    gap: 10px;
+    padding: 9px 0;
+    border-bottom: 1px solid var(--border);
+    cursor: pointer;
+    transition: background 0.1s;
+  }
+  .queue-item:last-child { border-bottom: none; }
+  .queue-item:hover { background: rgba(255,255,255,0.02); border-radius: var(--r); }
+  .queue-tag {
+    font-size: 10px;
+    font-weight: 600;
+    padding: 2px 7px;
+    border-radius: 4px;
+    white-space: nowrap;
+    margin-top: 2px;
+    flex-shrink: 0;
+  }
+  .queue-tag.nuevo { background: rgba(59,125,233,0.2); color: #7ba8f0; }
+  .queue-tag.tramite { background: rgba(224,144,32,0.2); color: var(--amber); }
+  .queue-tag.firma { background: rgba(52,168,124,0.2); color: var(--green); }
+  .queue-info { flex: 1; min-width: 0; }
+  .queue-info .title { font-size: 12px; font-weight: 500; color: var(--text); }
+  .queue-info .exp { font-size: 11px; color: var(--text3); margin-top: 1px; }
+  .queue-ia {
+    font-size: 10px;
+    color: var(--teal);
+    display: flex; align-items: center; gap: 3px;
+    margin-top: 4px;
+  }
+  .queue-ia i { font-size: 12px; }
+
+  /* EQUIPO */
+  .team-item {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    padding: 7px 0;
+    border-bottom: 1px solid var(--border);
+  }
+  .team-item:last-child { border-bottom: none; }
+  .team-avatar {
+    width: 28px; height: 28px; border-radius: 50%;
+    display: flex; align-items: center; justify-content: center;
+    font-size: 10px; font-weight: 600;
+    flex-shrink: 0;
+  }
+  .team-info { flex: 1; min-width: 0; }
+  .team-info .name { font-size: 12px; font-weight: 500; color: var(--text); }
+  .team-info .role { font-size: 11px; color: var(--text3); }
+  .team-bar-wrap { width: 80px; }
+  .team-bar {
+    height: 4px; border-radius: 2px;
+    background: var(--bg4);
+    position: relative;
+    overflow: hidden;
+  }
+  .team-bar-fill {
+    position: absolute; top: 0; left: 0; height: 100%;
+    border-radius: 2px;
+    transition: width 1s ease;
+  }
+  .team-bar-fill.ok { background: var(--green); }
+  .team-bar-fill.warn { background: var(--amber); }
+  .team-bar-fill.crit { background: var(--red); }
+  .team-pct {
+    font-size: 10px;
+    font-family: var(--mono);
+    color: var(--text2);
+    text-align: right;
+    margin-top: 3px;
+  }
+
+  /* ASISTENTE */
+  .ai-bar {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    background: var(--bg2);
+    border: 1px solid var(--border2);
+    border-radius: 40px;
+    padding: 9px 16px;
+    cursor: text;
+  }
+  .ai-bar-icon {
+    width: 26px; height: 26px; border-radius: 50%;
+    background: linear-gradient(135deg, var(--accent), var(--teal));
+    display: flex; align-items: center; justify-content: center;
+    font-size: 13px;
+    color: #fff;
+    flex-shrink: 0;
+  }
+  .ai-bar-text {
+    flex: 1;
+    font-size: 13px;
+    color: var(--text3);
+  }
+  .ai-bar-hints {
+    display: flex; gap: 6px;
+  }
+  .ai-hint {
+    font-size: 11px;
+    padding: 3px 9px;
+    border-radius: 20px;
+    border: 1px solid var(--border2);
+    color: var(--text3);
+    cursor: pointer;
+    white-space: nowrap;
+    transition: background 0.12s, color 0.12s;
+  }
+  .ai-hint:hover { background: var(--bg3); color: var(--text); }
+
+  /* FLUJO SEMANAL */
+  .bar-chart {
+    display: flex;
+    align-items: flex-end;
+    gap: 6px;
+    height: 60px;
+    margin-top: 8px;
+  }
+  .bar-col {
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 3px;
+  }
+  .bar-col .bar {
+    width: 100%;
+    border-radius: 3px 3px 0 0;
+    background: var(--bg4);
+    transition: background 0.15s;
+    cursor: pointer;
+  }
+  .bar-col .bar:hover { background: var(--accent); }
+  .bar-col .bar.today { background: rgba(59,125,233,0.5); }
+  .bar-col .day { font-size: 10px; color: var(--text3); }
+  .bar-col .val { font-size: 9px; font-family: var(--mono); color: var(--text3); }
+
+  /* AGENDA */
+  .agenda-item {
+    display: flex;
+    gap: 10px;
+    padding: 7px 0;
+    border-bottom: 1px solid var(--border);
+    align-items: flex-start;
+  }
+  .agenda-item:last-child { border-bottom: none; }
+  .agenda-time {
+    font-size: 11px;
+    font-family: var(--mono);
+    color: var(--text3);
+    min-width: 40px;
+    padding-top: 1px;
+  }
+  .agenda-dot {
+    width: 6px; height: 6px; border-radius: 50%;
+    margin-top: 5px;
+    flex-shrink: 0;
+  }
+  .agenda-info .title { font-size: 12px; font-weight: 500; color: var(--text); }
+  .agenda-info .sub { font-size: 11px; color: var(--text3); margin-top: 1px; }
+
+  /* SCROLL BAR */
+  .main::-webkit-scrollbar { width: 5px; }
+  .main::-webkit-scrollbar-thumb { background: var(--bg4); border-radius: 3px; }
+
+  /* RESPONSIVE helpers */
+  @media (max-width: 1100px) {
+    .kpi-grid { grid-template-columns: repeat(3, 1fr); }
+    .three-col { grid-template-columns: 1fr 1fr; }
+  }
+
+  .tag-pill {
+    font-size: 10px;
+    padding: 1px 7px;
+    border-radius: 10px;
+    border: 1px solid var(--border2);
+    color: var(--text3);
+    display: inline-flex; align-items: center; gap: 3px;
+  }
+
+  .right-panel {
+    width: 260px;
+    flex-shrink: 0;
+    background: var(--bg2);
+    border-left: 1px solid var(--border);
+    padding: 16px;
+    display: flex;
+    flex-direction: column;
+    gap: 16px;
+    overflow-y: auto;
+  }
+  .right-panel::-webkit-scrollbar { width: 4px; }
+  .right-panel::-webkit-scrollbar-thumb { background: var(--bg4); border-radius: 3px; }
+
+  .stat-row {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 5px 0;
+    border-bottom: 1px solid var(--border);
+  }
+  .stat-row:last-child { border-bottom: none; }
+  .stat-row .k { font-size: 12px; color: var(--text2); }
+  .stat-row .v { font-size: 12px; font-weight: 500; font-family: var(--mono); color: var(--text); }
+
+  .pending-sign-item {
+    display: flex; align-items: center; gap: 8px;
+    padding: 7px 0;
+    border-bottom: 1px solid var(--border);
+    cursor: pointer;
+  }
+  .pending-sign-item:last-child { border-bottom: none; }
+  .pending-sign-item i { color: var(--amber); font-size: 14px; flex-shrink: 0; }
+  .pending-sign-item .txt { font-size: 12px; color: var(--text); }
+  .pending-sign-item .sub { font-size: 11px; color: var(--text3); }
+  .pending-sign-item .btn-sign {
+    margin-left: auto;
+    font-size: 10px;
+    padding: 3px 8px;
+    border-radius: 6px;
+    border: 1px solid rgba(52,168,124,0.4);
+    background: rgba(52,168,124,0.1);
+    color: var(--green);
+    cursor: pointer;
+    white-space: nowrap;
+    font-family: var(--font);
+  }
+</style>
+</head>
+<body>
+
+<!-- TOPBAR -->
+<header class="topbar">
+  <div class="logo">Escritorio <span>LAJ</span></div>
+
+  <div class="scope-select">
+    <i class="ti ti-building-bank"></i>
+    Servicio Común Tramitación · 4 plazas
+    <i class="ti ti-chevron-down" style="font-size:12px; color:var(--text3)"></i>
+  </div>
+
+  <div class="topbar-search">
+    <i class="ti ti-search"></i>
+    <span>Buscar expediente, parte, plazo, tarea…</span>
+  </div>
+
+  <div class="topbar-right">
+    <span class="date-chip">Lun, 09 Jun 2025 · 09:14</span>
+    <button class="icon-btn" title="Notificaciones">
+      <i class="ti ti-bell"></i>
+      <span class="badge"></span>
+    </button>
+    <button class="icon-btn" title="LexNET">
+      <i class="ti ti-mail-forward"></i>
+    </button>
+    <button class="icon-btn" title="Agenda">
+      <i class="ti ti-calendar-event"></i>
+    </button>
+    <div class="avatar" title="María López · LAJ">ML</div>
+  </div>
+</header>
+
+<!-- LAYOUT -->
+<div class="layout">
+
+  <!-- SIDEBAR -->
+  <nav class="sidebar">
+    <div class="nav-section">
+      <span class="nav-label">Mi visión</span>
+      <div class="nav-item active">
+        <i class="ti ti-layout-dashboard"></i> Panel de dirección
+      </div>
+      <div class="nav-item">
+        <i class="ti ti-chart-bar"></i> Cuadro de mando
+      </div>
+    </div>
+    <div class="nav-divider"></div>
+    <div class="nav-section">
+      <span class="nav-label">Flujo de trabajo</span>
+      <div class="nav-item">
+        <i class="ti ti-inbox"></i> Cola de entrada <span class="count">12</span>
+      </div>
+      <div class="nav-item">
+        <i class="ti ti-file-text"></i> En tramitación <span class="count">31</span>
+      </div>
+      <div class="nav-item">
+        <i class="ti ti-writing-sign"></i> Pendiente firmar <span class="count">5</span>
+      </div>
+      <div class="nav-item">
+        <i class="ti ti-send"></i> LexNET / salida
+      </div>
+    </div>
+    <div class="nav-divider"></div>
+    <div class="nav-section">
+      <span class="nav-label">Gestión</span>
+      <div class="nav-item">
+        <i class="ti ti-folders"></i> Expedientes
+      </div>
+      <div class="nav-item">
+        <i class="ti ti-users"></i> Mi equipo
+      </div>
+      <div class="nav-item">
+        <i class="ti ti-calendar"></i> Agenda procesal
+      </div>
+      <div class="nav-item">
+        <i class="ti ti-alert-triangle"></i> Riesgos y plazos <span class="count">3</span>
+      </div>
+    </div>
+    <div class="nav-divider"></div>
+    <div class="nav-section">
+      <span class="nav-label">Sistema</span>
+      <div class="nav-item">
+        <i class="ti ti-template"></i> Plantillas
+      </div>
+      <div class="nav-item">
+        <i class="ti ti-book"></i> Normativa
+      </div>
+      <div class="nav-item">
+        <i class="ti ti-settings"></i> Configuración
+      </div>
+    </div>
+  </nav>
+
+  <!-- MAIN -->
+  <main class="main">
+
+    <!-- BANNER PROACTIVO -->
+    <div class="banner">
+      <div class="banner-icon"><i class="ti ti-alert-circle"></i></div>
+      <div style="flex:1">
+        <h3>Atención directiva requerida en 3 asuntos</h3>
+        <p>Exp. 412/2025 en riesgo de prescripción (vence hoy 14:00 h) · Cola de entrada acumula 12 escritos sin clasificar (↑4 desde ayer) · Carga de equipo de ejecución al 94%.</p>
+        <div class="banner-actions">
+          <button class="btn-chip"><i class="ti ti-file-text"></i> Ver Exp. 412/2025</button>
+          <button class="btn-chip"><i class="ti ti-sort-ascending"></i> Priorizar cola</button>
+          <button class="btn-chip"><i class="ti ti-arrows-exchange"></i> Rebalancear equipo</button>
+        </div>
+      </div>
+      <i class="ti ti-x banner-close"></i>
+    </div>
+
+    <!-- KPIs -->
+    <div>
+      <div class="section-header">
+        <h2><i class="ti ti-activity" style="font-size:13px"></i> KPIs del día</h2>
+        <div class="line"></div>
+        <a>Ver histórico →</a>
+      </div>
+      <div class="kpi-grid">
+        <div class="kpi-card">
+          <span class="label"><i class="ti ti-inbox"></i> Entrada hoy</span>
+          <span class="value">12</span>
+          <span class="delta warn"><i class="ti ti-arrow-up" style="font-size:11px"></i> +4 vs ayer</span>
+        </div>
+        <div class="kpi-card">
+          <span class="label"><i class="ti ti-loader"></i> En tramitación</span>
+          <span class="value">31</span>
+          <span class="delta warn">3 con plazo crítico</span>
+        </div>
+        <div class="kpi-card">
+          <span class="label"><i class="ti ti-writing-sign"></i> Pte. firma</span>
+          <span class="value accent-amber">5</span>
+          <span class="delta warn">1 vence hoy</span>
+        </div>
+        <div class="kpi-card">
+          <span class="label"><i class="ti ti-circle-check"></i> Resueltos (sem.)</span>
+          <span class="value">47</span>
+          <span class="delta up"><i class="ti ti-arrow-up" style="font-size:11px"></i> +12% vs sem. ant.</span>
+        </div>
+        <div class="kpi-card">
+          <span class="label"><i class="ti ti-clock"></i> Tiempo medio</span>
+          <span class="value">8.4 <span style="font-size:14px;font-weight:400">d</span></span>
+          <span class="sublabel">Objetivo: 7 d</span>
+        </div>
+      </div>
+    </div>
+
+    <!-- RIESGOS + COLA -->
+    <div class="two-col">
+
+      <!-- RIESGOS DE PLAZO -->
+      <div class="card">
+        <div class="card-title"><i class="ti ti-alert-triangle" style="color:var(--amber)"></i> Riesgos de plazo</div>
+        <div class="risk-item">
+          <span class="risk-dot crit"></span>
+          <div class="risk-info">
+            <div class="exp">Exp. 412/2025 · Prescripción</div>
+            <div class="desc">Decreto sobreseimiento</div>
+          </div>
+          <span class="risk-time crit">Hoy 14:00</span>
+        </div>
+        <div class="risk-item">
+          <span class="risk-dot warn"></span>
+          <div class="risk-info">
+            <div class="exp">Exp. 389/2025 · Límite legal</div>
+            <div class="desc">Contestación a demanda</div>
+          </div>
+          <span class="risk-time warn">Mañana</span>
+        </div>
+        <div class="risk-item">
+          <span class="risk-dot warn"></span>
+          <div class="risk-info">
+            <div class="exp">Exp. 301/2025 · LexNET</div>
+            <div class="desc">Notificación resolución</div>
+          </div>
+          <span class="risk-time warn">2 días</span>
+        </div>
+        <div class="risk-item">
+          <span class="risk-dot ok"></span>
+          <div class="risk-info">
+            <div class="exp">Exp. 278/2025</div>
+            <div class="desc">Señalamiento audiencia</div>
+          </div>
+          <span class="risk-time ok">5 días</span>
+        </div>
+        <div class="risk-item">
+          <span class="risk-dot ok"></span>
+          <div class="risk-info">
+            <div class="exp">Exp. 354/2025</div>
+            <div class="desc">Decreto admisión</div>
+          </div>
+          <span class="risk-time ok">7 días</span>
+        </div>
+        <div style="margin-top:10px">
+          <button class="btn-chip" style="width:100%; justify-content:center; border-radius:var(--r)">
+            <i class="ti ti-eye"></i> Ver todos los plazos activos
+          </button>
+        </div>
+      </div>
+
+      <!-- COLA DE ENTRADA -->
+      <div class="card">
+        <div class="card-title"><i class="ti ti-inbox" style="color:var(--accent)"></i> Cola de entrada · clasificación IA</div>
+        <div class="queue-item">
+          <span class="queue-tag nuevo">Nuevo</span>
+          <div class="queue-info">
+            <div class="title">Recurso de suplicación</div>
+            <div class="exp">Exp. 412/2025 · Urgente</div>
+            <div class="queue-ia"><i class="ti ti-brain"></i> IA: iniciar exp. · asignar tramitación</div>
+          </div>
+        </div>
+        <div class="queue-item">
+          <span class="queue-tag tramite">Trámite</span>
+          <div class="queue-info">
+            <div class="title">Escrito de trámite — subsanación</div>
+            <div class="exp">Exp. 301/2025 · Partes</div>
+            <div class="queue-ia"><i class="ti ti-brain"></i> IA: incorporar a exp. · verificar completitud</div>
+          </div>
+        </div>
+        <div class="queue-item">
+          <span class="queue-tag nuevo">Nuevo</span>
+          <div class="queue-info">
+            <div class="title">Solicitud medidas cautelares</div>
+            <div class="exp">Nuevo expediente</div>
+            <div class="queue-ia"><i class="ti ti-brain"></i> IA: clasificar · proponer asignación</div>
+          </div>
+        </div>
+        <div class="queue-item">
+          <span class="queue-tag firma">Firma</span>
+          <div class="queue-info">
+            <div class="title">Decreto admisión a trámite</div>
+            <div class="exp">Exp. 367/2025 · Revisado por J. Pardo</div>
+            <div class="queue-ia"><i class="ti ti-brain"></i> IA: borrador listo para revisión</div>
+          </div>
+        </div>
+        <div style="margin-top:10px">
+          <button class="btn-chip" style="width:100%; justify-content:center; border-radius:var(--r)">
+            <i class="ti ti-list"></i> Ver 8 escritos restantes
+          </button>
+        </div>
+      </div>
+    </div>
+
+    <!-- EQUIPO + AGENDA -->
+    <div class="two-col">
+
+      <!-- CARGA DEL EQUIPO -->
+      <div class="card">
+        <div class="card-title"><i class="ti ti-users" style="color:var(--teal)"></i> Carga del equipo</div>
+        <div class="team-item">
+          <div class="team-avatar" style="background:rgba(59,125,233,0.2);color:var(--accent)">CR</div>
+          <div class="team-info">
+            <div class="name">C. Ramírez</div>
+            <div class="role">Tramitación</div>
+          </div>
+          <div class="team-bar-wrap">
+            <div class="team-bar"><div class="team-bar-fill ok" style="width:68%"></div></div>
+            <div class="team-pct">68%</div>
+          </div>
+        </div>
+        <div class="team-item">
+          <div class="team-avatar" style="background:rgba(52,168,124,0.2);color:var(--green)">JP</div>
+          <div class="team-info">
+            <div class="name">J. Pardo</div>
+            <div class="role">Tramitación</div>
+          </div>
+          <div class="team-bar-wrap">
+            <div class="team-bar"><div class="team-bar-fill warn" style="width:82%"></div></div>
+            <div class="team-pct">82%</div>
+          </div>
+        </div>
+        <div class="team-item">
+          <div class="team-avatar" style="background:rgba(224,80,80,0.2);color:var(--red)">LM</div>
+          <div class="team-info">
+            <div class="name">L. Mora</div>
+            <div class="role">Ejecución</div>
+          </div>
+          <div class="team-bar-wrap">
+            <div class="team-bar"><div class="team-bar-fill crit" style="width:94%"></div></div>
+            <div class="team-pct" style="color:var(--red)">94% ⚠</div>
+          </div>
+        </div>
+        <div class="team-item">
+          <div class="team-avatar" style="background:rgba(31,168,192,0.2);color:var(--teal)">AS</div>
+          <div class="team-info">
+            <div class="name">A. Serrano</div>
+            <div class="role">Notificaciones</div>
+          </div>
+          <div class="team-bar-wrap">
+            <div class="team-bar"><div class="team-bar-fill ok" style="width:55%"></div></div>
+            <div class="team-pct">55%</div>
+          </div>
+        </div>
+        <div class="team-item">
+          <div class="team-avatar" style="background:rgba(224,144,32,0.2);color:var(--amber)">MG</div>
+          <div class="team-info">
+            <div class="name">M. García</div>
+            <div class="role">Tramitación</div>
+          </div>
+          <div class="team-bar-wrap">
+            <div class="team-bar"><div class="team-bar-fill warn" style="width:78%"></div></div>
+            <div class="team-pct">78%</div>
+          </div>
+        </div>
+        <div style="margin-top:12px; display:flex; gap:8px;">
+          <button class="btn-chip" style="flex:1; justify-content:center; border-radius:var(--r)">
+            <i class="ti ti-arrows-exchange"></i> Sugerir rebalanceo
+          </button>
+          <button class="btn-chip" style="flex:1; justify-content:center; border-radius:var(--r)">
+            <i class="ti ti-user-plus"></i> Asignar tarea
+          </button>
+        </div>
+      </div>
+
+      <!-- AGENDA + FLUJO -->
+      <div style="display:flex; flex-direction:column; gap:14px;">
+        <div class="card">
+          <div class="card-title"><i class="ti ti-calendar-event" style="color:var(--accent)"></i> Agenda procesal hoy</div>
+          <div class="agenda-item">
+            <span class="agenda-time">10:00</span>
+            <span class="agenda-dot" style="background:var(--accent)"></span>
+            <div class="agenda-info">
+              <div class="title">Señalamiento audiencia — Exp. 278/2025</div>
+              <div class="sub">Sala 3 · Juzgado de lo Social nº 4</div>
+            </div>
+          </div>
+          <div class="agenda-item">
+            <span class="agenda-time">12:30</span>
+            <span class="agenda-dot" style="background:var(--amber)"></span>
+            <div class="agenda-info">
+              <div class="title">Vencimiento plazo contestación — Exp. 389/2025</div>
+              <div class="sub">Acción requerida · J. Pardo asignado</div>
+            </div>
+          </div>
+          <div class="agenda-item">
+            <span class="agenda-time">14:00</span>
+            <span class="agenda-dot" style="background:var(--red)"></span>
+            <div class="agenda-info">
+              <div class="title">Prescripción crítica — Exp. 412/2025</div>
+              <div class="sub">Decreto sobreseimiento urgente</div>
+            </div>
+          </div>
+          <div class="agenda-item">
+            <span class="agenda-time">16:00</span>
+            <span class="agenda-dot" style="background:var(--green)"></span>
+            <div class="agenda-info">
+              <div class="title">Revisión semanal de carga</div>
+              <div class="sub">Con equipo · 30 min</div>
+            </div>
+          </div>
+        </div>
+
+        <div class="card">
+          <div class="card-title"><i class="ti ti-chart-bar" style="color:var(--text3)"></i> Flujo semanal</div>
+          <div class="bar-chart" id="weekChart"></div>
+          <div style="display:flex; justify-content:space-between; margin-top:8px;">
+            <span style="font-size:11px; color:var(--text3)">47 resueltos esta semana</span>
+            <span style="font-size:11px; color:var(--green)">↑12% vs anterior · Tiempo medio: 8.4 d</span>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- ASISTENTE IA -->
+    <div>
+      <div class="section-header">
+        <h2><i class="ti ti-sparkles" style="font-size:13px; color:var(--teal)"></i> Asistente en lenguaje natural</h2>
+        <div class="line"></div>
+      </div>
+      <div class="ai-bar">
+        <div class="ai-bar-icon"><i class="ti ti-message-chatbot"></i></div>
+        <span class="ai-bar-text">«¿Qué expedientes de las 4 plazas vencen esta semana?» · «¿Quién tiene capacidad para el nuevo recurso?» · «Resume el historial del Exp. 412/2025»</span>
+        <div class="ai-bar-hints">
+          <span class="ai-hint">Vencen esta semana</span>
+          <span class="ai-hint">Rebalancear carga</span>
+          <span class="ai-hint">Resumen Exp. 412</span>
+        </div>
+      </div>
+    </div>
+
+  </main>
+
+  <!-- PANEL DERECHO -->
+  <aside class="right-panel">
+
+    <!-- PENDIENTE FIRMA -->
+    <div>
+      <div class="card-title"><i class="ti ti-writing-sign" style="color:var(--amber)"></i> Pendiente de firma</div>
+      <div class="pending-sign-item">
+        <i class="ti ti-file-certificate"></i>
+        <div>
+          <div class="txt">Decreto admisión</div>
+          <div class="sub">Exp. 367/2025 · Vence hoy</div>
+        </div>
+        <button class="btn-sign">Firmar</button>
+      </div>
+      <div class="pending-sign-item">
+        <i class="ti ti-file-certificate"></i>
+        <div>
+          <div class="txt">Decreto requerimiento</div>
+          <div class="sub">Exp. 412/2025 · Urgente</div>
+        </div>
+        <button class="btn-sign">Firmar</button>
+      </div>
+      <div class="pending-sign-item">
+        <i class="ti ti-file-certificate"></i>
+        <div>
+          <div class="txt">Resolución estimatoria</div>
+          <div class="sub">Exp. 298/2025</div>
+        </div>
+        <button class="btn-sign">Firmar</button>
+      </div>
+    </div>
+
+    <div style="height:1px; background:var(--border)"></div>
+
+    <!-- MÉTRICAS DEL SERVICIO -->
+    <div>
+      <div class="card-title"><i class="ti ti-chart-dots" style="color:var(--text3)"></i> Métricas del servicio</div>
+      <div class="stat-row"><span class="k">Pendencia total</span><span class="v">143</span></div>
+      <div class="stat-row"><span class="k">Entradas semana</span><span class="v">58</span></div>
+      <div class="stat-row"><span class="k">Salidas semana</span><span class="v">47</span></div>
+      <div class="stat-row"><span class="k">Tasa resolución</span><span class="v" style="color:var(--amber)">81%</span></div>
+      <div class="stat-row"><span class="k">Retrabajos</span><span class="v" style="color:var(--green)">3.2%</span></div>
+      <div class="stat-row"><span class="k">T. medio tramit.</span><span class="v">8.4 d</span></div>
+    </div>
+
+    <div style="height:1px; background:var(--border)"></div>
+
+    <!-- CONOCIMIENTO CONTEXTUAL -->
+    <div>
+      <div class="card-title"><i class="ti ti-book" style="color:var(--teal)"></i> Normativa sugerida</div>
+      <div style="display:flex; flex-direction:column; gap:7px;">
+        <div style="padding:8px; background:var(--bg3); border-radius:var(--r); border:1px solid var(--border)">
+          <div style="font-size:11px; font-weight:500; color:var(--text)">Art. 191 LRJS — Resoluciones recurribles</div>
+          <div style="font-size:10px; color:var(--text3); margin-top:2px;">Ley Reguladora JSO · <span style="color:var(--teal)">Contextual</span></div>
+        </div>
+        <div style="padding:8px; background:var(--bg3); border-radius:var(--r); border:1px solid rgba(224,80,80,0.25)">
+          <div style="font-size:11px; font-weight:500; color:var(--text)">Art. 230 LRJS — Consignación para recurrir</div>
+          <div style="font-size:10px; color:var(--red); margin-top:2px;">Requiere acción ↗</div>
+        </div>
+        <div style="padding:8px; background:var(--bg3); border-radius:var(--r); border:1px solid var(--border)">
+          <div style="font-size:11px; font-weight:500; color:var(--text)">ET arts. 54-56 — Despido</div>
+          <div style="font-size:10px; color:var(--text3); margin-top:2px;">Estatuto de los Trabajadores</div>
+        </div>
+      </div>
+    </div>
+
+    <div style="height:1px; background:var(--border)"></div>
+
+    <!-- RED DE EXPERTOS -->
+    <div>
+      <div class="card-title"><i class="ti ti-user-star" style="color:var(--text3)"></i> Red de expertos</div>
+      <div class="team-item" style="gap:8px">
+        <div class="team-avatar" style="background:rgba(59,125,233,0.2);color:var(--accent);width:26px;height:26px;font-size:9px">RL</div>
+        <div class="team-info">
+          <div class="name" style="font-size:11px">R. López · LAJ Madrid</div>
+          <div class="role">Social · suplicación</div>
+        </div>
+        <span style="font-size:9px;padding:2px 6px;border-radius:10px;background:rgba(52,168,124,0.15);color:var(--green)">Disponible</span>
+      </div>
+      <div class="team-item" style="gap:8px">
+        <div class="team-avatar" style="background:rgba(31,168,192,0.2);color:var(--teal);width:26px;height:26px;font-size:9px">AC</div>
+        <div class="team-info">
+          <div class="name" style="font-size:11px">A. Castro · LAJ Sevilla</div>
+          <div class="role">Ejecución · embargos</div>
+        </div>
+        <span style="font-size:9px;padding:2px 6px;border-radius:10px;background:rgba(224,144,32,0.15);color:var(--amber)">Ocupado</span>
+      </div>
+    </div>
+
+  </aside>
+</div>
+
+<script>
+  const days = ['L','M','X','J','V','S','D'];
+  const vals = [8,11,9,13,6,0,0];
+  const today = 3;
+  const chart = document.getElementById('weekChart');
+  const max = Math.max(...vals);
+  days.forEach((d,i)=>{
+    const h = vals[i] > 0 ? Math.round((vals[i]/max)*52) + 8 : 3;
+    const col = document.createElement('div');
+    col.className = 'bar-col';
+    col.innerHTML = `
+      <span class="val">${vals[i]||''}</span>
+      <div class="bar ${i===today?'today':''}" style="height:${h}px"></div>
+      <span class="day">${d}</span>
+    `;
+    chart.appendChild(col);
+  });
+
+  document.querySelectorAll('.banner-close').forEach(el=>{
+    el.addEventListener('click',()=>el.closest('.banner').style.display='none');
+  });
+</script>
+</body>
+</html>
